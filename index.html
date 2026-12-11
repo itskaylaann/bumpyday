@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Bumpy Day — a little caution for life's unexpected turns. Explore the interactive keychain.">
+  <title>BUMPY DAY — Caution: Bumpy Day Ahead</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body data-theme="v1">
+  <header class="site-header">
+    <a class="wordmark" href="#top" aria-label="Bumpy Day home"><span class="warning-mark" aria-hidden="true">!</span> BUMPY<span class="wordmark-day">DAY.</span></a>
+    <span class="header-note">DESIGNED FOR THE UNEXPECTED.</span>
+    <nav class="header-nav" aria-label="Page navigation"><a href="#explore">The object</a><a href="#details">Details</a><span class="launch-tag">Coming soon</span></nav>
+  </header>
+  <main id="top">
+    <section class="hero" id="explore" aria-label="Interactive Bumpy Day product">
+      <div class="product-stage" aria-label="3D product viewer">
+        <div class="stage-index"><span>FIG. 01 / BUMPY DAY</span><span class="live-badge"><i></i> INTERACTIVE 3D</span></div>
+        <div class="stage-backdrop" aria-hidden="true"></div>
+        <!-- Original Model Viewer template. Camera and variant names are from the supplied file. -->
+        <model-viewer id="model" src="final try agn.glb" ar ar-modes="webxr scene-viewer quick-look" camera-controls tone-mapping="neutral" poster="poster.webp" shadow-intensity="1" animation-name="animation 2" variant-name="v1" camera-orbit="30deg 75deg 0.23m" camera-target="0.00045m 0.038m -0.0022m" max-camera-orbit="auto 180deg 0.9m" min-camera-orbit="auto 0deg 0.07m" field-of-view="35deg" max-field-of-view="45deg" interpolation-decay="150" animation-crossfade-duration="0" touch-action="pan-y" alt="Caution Bumpy Day Ahead keychain with a banana peel top and tapered warning-sign body">
+          <!-- Feature positions are in the GLB's model coordinates, in metres. -->
+          <button type="button" class="feature-hotspot" slot="hotspot-banana" data-position="0.004m 0.067m 0.003m" data-normal="0.5 0.5 1" onclick="inspectFeature('banana')" aria-label="01 Banana toggle"><span class="hotspot-number">01</span><span class="hotspot-label">BANANA TOGGLE</span></button>
+          <button type="button" class="feature-hotspot" slot="hotspot-storage" data-position="0.009m 0.023m 0.007m" data-normal="0.5 0 1" onclick="inspectFeature('storage')" aria-label="02 Bottle cap storage"><span class="hotspot-number">02</span><span class="hotspot-label">CAP STORAGE</span></button>
+          <button type="button" class="feature-hotspot" slot="hotspot-opener" data-position="0.001m 0.002m 0.014m" data-normal="0 0 1" onclick="inspectFeature('opener')" aria-label="03 Bottle opener"><span class="hotspot-number">03</span><span class="hotspot-label">BOTTLE OPENER</span></button>
+          <div class="progress-bar hide" slot="progress-bar"><div class="update-bar"></div></div>
+          <button slot="ar-button" id="ar-button">VIEW IN YOUR SPACE</button>
+          <div id="ar-prompt"><img src="ar_hand_prompt.png" alt=""></div>
+        </model-viewer>
+        <div class="feature-card" id="feature-card" hidden>
+          <button type="button" class="feature-close" onclick="resetExperience()" aria-label="Close feature and reset view">×</button>
+          <div class="feature-kicker" id="feature-kicker">FEATURE / 01</div>
+          <h3 id="feature-title"></h3><p id="feature-description"></p>
+        </div>
+        <div class="stage-caption"><span><span aria-hidden="true">✥</span> DRAG TO ROTATE</span><span>SCROLL / PINCH TO ZOOM</span></div>
+      </div>
+      <aside class="controls" aria-label="Product controls">
+        <div class="product-heading">
+          <span class="heading-kicker">THE EVERYDAY OBJECT / 001</span>
+          <h1>BUMPY<br>DAY<span>.</span></h1>
+          <p>COMING SOON</p>
+          <div class="product-intro">A little caution for life’s unexpected turns.</div>
+        </div>
+        <div class="control-section">
+          <div class="section-label"><span>01 / FINISH</span><span>03 OPTIONS</span></div>
+          <h2>Choose your finish.</h2>
+          <div class="variants" role="group" aria-label="Material variants">
+            <button type="button" class="variant-button" data-theme-option="v1" aria-label="Caution Yellow" data-group="variant" aria-pressed="true" onclick="VBtn01()"><span class="swatch swatch-yellow"></span><span class="variant-name">Yellow</span><span class="select-mark" aria-hidden="true">↗</span></button>
+            <button type="button" class="variant-button" data-theme-option="v2" aria-label="Midnight Blue" data-group="variant" aria-pressed="false" onclick="VBtn02()"><span class="swatch swatch-blue"></span><span class="variant-name">Blue</span><span class="select-mark" aria-hidden="true">↗</span></button>
+            <button type="button" class="variant-button" data-theme-option="v3" aria-label="Metallic Gold" data-group="variant" aria-pressed="false" onclick="VBtn03()"><span class="swatch swatch-gold"></span><span class="variant-name">Gold</span><span class="select-mark" aria-hidden="true">↗</span></button>
+          </div>
+        </div>
+        <div class="control-section motion-section">
+          <div class="section-label"><span>02 / MOTION</span><span>02 CLIPS</span></div>
+          <h2>Explore in motion.</h2>
+          <div class="motion-buttons" role="group" aria-label="Animations">
+            <button type="button" data-group="motion" data-wide-view="true" aria-pressed="false" onclick="playReveal()"><span class="button-index">01</span><span>THE REVEAL</span><span class="play-icon" aria-hidden="true">▶</span></button>
+            <button type="button" data-group="motion" data-restore-view="true" aria-pressed="false" onclick="playSpin()"><span class="button-index">02</span><span>THE SPIN</span><span class="play-icon" aria-hidden="true">↻</span></button>
+            <button type="button" class="pause-button" data-group="motion" aria-pressed="false" onclick="stopMotion()"><span class="button-index">‖</span><span>PAUSE</span></button>
+          </div>
+          <p class="motion-note"><span id="motion-status" role="status">Reveal automatically reframes the product before playing.</span></p>
+        </div>
+      </aside>
+      <div class="feature-nav" id="details" role="group" aria-label="Explore product features">
+        <span class="feature-nav-heading">EXPLORE THE DETAILS</span>
+        <button type="button" data-feature="banana" aria-pressed="false" onclick="inspectFeature('banana')"><span>01</span> Banana toggle</button>
+        <button type="button" data-feature="storage" aria-pressed="false" onclick="inspectFeature('storage')"><span>02</span> Cap storage</button>
+        <button type="button" data-feature="opener" aria-pressed="false" onclick="inspectFeature('opener')"><span>03</span> Bottle opener</button>
+      </div>
+      <div class="view-bar">
+        <div class="section-label view-label"><span>03 / CAMERA</span><span>CHOOSE A VIEW</span></div>
+        <div class="view-buttons" role="group" aria-label="Camera views">
+          <button type="button" data-group="view" data-view="side" aria-pressed="false" onclick="chooseView('90deg 90deg')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 21h10V3H7zM7 7h10"/></svg>SIDE</button>
+          <button type="button" data-group="view" data-view="top" aria-pressed="false" onclick="chooseView('0deg 0deg')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM9 9h6v6H9z"/></svg>TOP</button>
+          <button type="button" data-group="view" data-view="bottom" aria-pressed="false" onclick="chooseView('0deg 180deg')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM8 16l4-8 4 8z"/></svg>BOTTOM</button>
+          <button type="button" data-group="view" data-view="perspective" aria-pressed="true" onclick="chooseView('30deg 75deg')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5v8l-9 5-9-5V8zM3 8l9 5 9-5M12 13v8"/></svg>PERSPECTIVE</button>
+        </div>
+        <button type="button" class="reset-button" onclick="resetExperience()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 6M4 4v7h7"/></svg> RESET VIEW</button>
+      </div>
+    </section>
+    
+    <footer class="site-footer"><span>BUMPY DAY. / INTERACTIVE PRODUCT EXPERIENCE</span><span>DESIGNED FOR THE UNEXPECTED.</span></footer>
+  </main>
+  <script src="script.js"></script>
+  <script>
+    // CHEAT SHEET PAGE 1 — Changing View Position
+    function setOrbit(orbit) {
+      document.getElementById('model').cameraOrbit=orbit;
+    }
+    // CHEAT SHEET PAGE 2 — Material Variants
+    function VBtn01() {
+      document.getElementById('model').variantName='v1';
+    }
+    function VBtn02() {
+      document.getElementById('model').variantName='v2';
+    }
+    function VBtn03() {
+      document.getElementById('model').variantName='v3';
+    }
+    // CHEAT SHEET PAGES 4–5 — Playing Multiple Animations
+    function Btn01() {
+      document.getElementById('model').pause();
+      document.getElementById('model').animationName='animation 1';
+      document.getElementById('model').play();
+    }
+    function Btn02() {
+      document.getElementById('model').pause();
+      document.getElementById('model').animationName='animation 2';
+      document.getElementById('model').play();
+    }
+    function pauseAnimation() {
+      document.getElementById('model').pause();
+    }
+  </script>
+  <!-- UI and requested camera/animation sequencing. Original cheat-sheet functions above remain intact. -->
+  <script src="ui.js"></script>
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
+</body>
+</html>
